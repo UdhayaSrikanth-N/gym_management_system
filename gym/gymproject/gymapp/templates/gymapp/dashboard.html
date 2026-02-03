@@ -1,0 +1,55 @@
+{% extends 'gymapp/base.html' %}
+{% block content %}
+
+<h2>GYM DASHBOARD</h2>
+
+<div class="dashboard">
+    <div class="card blue">
+        <h2>{{ member_count }}</h2>
+        <p>MEMBERS</p>
+    </div>
+
+    <div class="card green">
+        <h2>{{ trainer_count }}</h2>
+        <p>CERTIFIED TRAINERS</p>
+    </div>
+
+    <div class="card orange">
+        <h2>{{ equipment_count }}</h2>
+        <p>EQUIPMENT</p>
+    </div>
+
+    <div class="card red">
+        <h2>{{ location }}</h2>
+        <p>LOCATION</p>
+    </div>
+</div>
+
+
+<div class="contact-section">
+
+    <div class="contact-info">
+        <h3>{{ gym_name }}</h3>
+        <p><b>📍 Address:</b> {{ address }}</p>
+        <p><b>📞 Phone:</b> {{ phone }}</p>
+        <p><b>✉ Email:</b> {{ email }}</p>
+        <p>
+         <a href="https://wa.me/8072799338" target="_blank" class="whatsapp-btn">
+            💬 Chat on WhatsApp
+        </a><br>
+        <a href="https://www.instagram.com/udhaya____64`/" target="_blank" class="instagram-btn"> 📸 Follow us on Instagram </a>
+</p>
+    </div>
+
+    <div class="map-box">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31099.63825399274!2d80.21967234999997!3d13.0066856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267709aa40a7d%3A0xca348695fc512750!2sGuindy%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767071489193!5m2!1sen!2sin"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+{% endblock %}
+

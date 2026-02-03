@@ -1,0 +1,16 @@
+{% extends 'gymapp/base.html' %}
+{% block content %}
+
+<h2>GYM EQUIPMENT</h2>
+
+<div class="grid">
+{% for e in equipment %}
+    <div class="box">
+        <img src="{{ e.image.url }}">
+        <h3>{{ e.name }}</h3>
+        <p>Quantity: {{ e.quantity }}</p>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

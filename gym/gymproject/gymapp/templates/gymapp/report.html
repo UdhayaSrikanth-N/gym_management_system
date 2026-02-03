@@ -1,0 +1,44 @@
+{% extends 'gymapp/base.html' %}
+{% block content %}
+
+<h2>THIS IS MY NEW REPORT TEMPLATE</h2>
+<p align="center"><a href="{% url 'attendance' %}">Back</a></p>
+<div class="report-wrapper">
+<table class="report-table">
+<tr>
+    <th>Photo</th>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Remaining Days</th>
+    <th>Total Hours</th>
+    <th>Attendance</th>
+</tr>
+
+{% for member in members %}
+<tr>
+    <td>
+        {% if member.photo %}
+        <img src="{{ member.photo.url }}" width="60" class="report-img">
+        {% endif %}
+    </td>
+    <td>{{ member.member_id }}</td>
+    <td>{{ member.name }}</td>
+    <td>{{ member.remaining_days }}</td>
+    <td>{{ member.total_workout_hours|floatformat:2 }}</td>
+    <td class="attendance-log">
+        {% for a in member.attendance_set.all %}
+            <div>
+                {{ a.date }} :
+                {{ a.check_in|date:"H:i" }} -
+                {{ a.check_out|date:"H:i" }}
+            </div>
+        {% empty %}
+            No Data
+        {% endfor %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

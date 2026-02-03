@@ -1,0 +1,43 @@
+{% extends 'gymapp/base.html' %}
+{% block content %}
+
+<h2>GYM ATTENDANCE</h2>
+<a href="{% url 'report' %}"> View Report</a>
+<div class="card-attendance">
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="member_id" placeholder="Enter Member ID" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>{{ message }}</h3>
+
+    {% if member %}
+    <hr>
+    <div class="attendance-info">
+        {% if member.photo %}
+        <img src="{{ member.photo.url }}" width="130">
+        {% endif %}
+        <div>
+            <p><b>Name:</b> {{ member.name }}</p>
+            <p><b>Remaining Days:</b> {{ member.remaining_days }}</p>
+            <p><b>Total Workout Hours:</b> {{ member.total_workout_hours|floatformat:2 }}</p>
+
+            {% if attendance.check_in %}
+            <p>Check In: {{ attendance.check_in }}</p>
+            {% endif %}
+
+            {% if attendance.check_out %}
+            <p>Check Out: {{ attendance.check_out }}</p>
+            {% endif %}
+
+            {% if hours %}
+            <p><b>Today's Workout:</b> {{ hours|floatformat:2 }} hrs</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

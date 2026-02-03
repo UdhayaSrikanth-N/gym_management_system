@@ -1,0 +1,27 @@
+{% extends 'gymapp/base.html' %}
+{% block content %}
+
+<h2> SPECIAL OFFERS </h2>
+
+<div class="grid">
+{% for o in offers %}
+    <div class="offer-card">
+
+        <div class="offer-badge">
+            SAVE ₹{{ o.old_price|floatformat:0|add:"-"|add:o.new_price|floatformat:0 }}
+        </div>
+
+        <img src="{{ o.image.url }}" alt="{{ o.name }}">
+
+        <h3>{{ o.name }}</h3>
+
+        <p class="price">
+            <span class="old-price">₹{{ o.old_price }}</span>
+            <span class="new-price">₹{{ o.new_price }}</span>
+        </p>
+
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

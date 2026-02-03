@@ -1,0 +1,29 @@
+{% extends 'gymapp/base.html' %}
+{% block content %}
+
+<h2>OUR TRAINERS</h2>
+
+<div class="grid">
+    {% for t in trainers %}
+    <div class="trainer-card">
+
+        
+        <div class="trainer-img">
+            {% if t.photo %}
+            <img src="{{ t.photo.url }}" alt="{{ t.name }}">
+            {% endif %}
+        </div>
+
+        
+        <div class="trainer-info">
+            <h3>{{ t.name }}</h3>
+            <p>{{ t.speciality }}</p>
+        </div>
+
+    </div>
+    {% empty %}
+    <p style="text-align:center;">No trainers added yet</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
